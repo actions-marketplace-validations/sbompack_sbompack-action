@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+      - name: Verify dist/index.js is up to date
+        run: git diff --exit-code dist/index.js
+
+  dogfood-readonly:
+    needs: test-and-bundle
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run local action with read-only permissions (403 comment fallback check)
+        id: scan
+        uses: ./
+        with:
+          files: package-lock.json
+          fail-on: high-or-copyleft
+          badge-json-path: .sbompack/badge.json
+          report-json-path: .sbompack/report.json
+
+      - name: Assert outputs and generated artifacts
+        run: |
+          test -f .sbompack/badge.json
+          test -f .sbompack/report.json
+          echo "risk-level=${{ steps.scan.outputs.risk-level }}"
+          echo "total-packages=${{ steps.scan.outputs.total-packages }}"
+          test "${{ steps.scan.outputs.total-packages }}" -gt 0

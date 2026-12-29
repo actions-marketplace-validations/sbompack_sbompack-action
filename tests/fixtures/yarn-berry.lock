@@ -1,0 +1,15 @@
+__metadata:
+  version: 8
+  cacheKey: 10
+
+"acme-web@workspace:.":
+  version: 0.0.0-use.local
+  resolution: "acme-web@workspace:."
+
+"@babel/core@npm:^7.24.0":
+  version: 7.24.5
+  resolution: "@babel/core@npm:7.24.5"
+
+"axios@npm:^1.6.0, axios@npm:^1.6.7":
+  version: 1.6.7
+  resolution: "axios@npm:1.6.7"

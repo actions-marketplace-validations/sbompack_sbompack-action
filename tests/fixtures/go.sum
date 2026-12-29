@@ -1,0 +1,7 @@
+github.com/gin-gonic/gin v1.10.0 h1:n0K2Y1f8a6e2f8a3c4b5d6e7f8a9b0c1d2e3f4a5b6c=
+github.com/gin-gonic/gin v1.10.0/go.mod h1:4+fr/el88TOO3ewCmQr8cx/CtZ/CXH+xI5lU4A5b6c=
+github.com/jackc/pgx/v5 v5.7.1 h1:b8K2Y1f8a6e2f8a3c4b5d6e7f8a9b0c1d2e3f4a5b6c=
+github.com/jackc/pgx/v5 v5.7.1/go.mod h1:c9K2Y1f8a6e2f8a3c4b5d6e7f8a9b0c1d2e3f4a5b6c=
+github.com/ugorji/go/codec v1.2.12+incompatible h1:d0K2Y1f8a6e2f8a3c4b5d6e7f8a9b0c1d2e3f4a5b6c=
+golang.org/x/net v0.21.0 h1:e1K2Y1f8a6e2f8a3c4b5d6e7f8a9b0c1d2e3f4a5b6c=
+golang.org/x/net v0.21.0/go.mod h1:f2K2Y1f8a6e2f8a3c4b5d6e7f8a9b0c1d2e3f4a5b6c=

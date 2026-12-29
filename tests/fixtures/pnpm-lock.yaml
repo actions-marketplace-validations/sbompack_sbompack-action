@@ -1,0 +1,38 @@
+lockfileVersion: '9.0'
+
+importers:
+  .:
+    dependencies:
+      axios:
+        specifier: ^1.6.0
+        version: 1.6.7
+      '@babel/core':
+        specifier: ^7.24.0
+        version: 7.24.5
+    devDependencies:
+      eslint:
+        specifier: ^8.57.0
+        version: 8.57.0(typescript@5.4.5)
+
+packages:
+  '@babel/core@7.24.5':
+    resolution: {integrity: sha512-abc}
+  axios@1.6.7:
+    resolution: {integrity: sha512-def}
+  eslint@8.57.0:
+    resolution: {integrity: sha512-ghi}
+  follow-redirects@1.15.6:
+    resolution: {integrity: sha512-jkl}
+  espree@9.6.1:
+    resolution: {integrity: sha512-mno}
+
+snapshots:
+  '@babel/core@7.24.5': {}
+  axios@1.6.7:
+    dependencies:
+      follow-redirects: 1.15.6
+  eslint@8.57.0(typescript@5.4.5):
+    dependencies:
+      espree: 9.6.1
+  follow-redirects@1.15.6: {}
+  espree@9.6.1: {}

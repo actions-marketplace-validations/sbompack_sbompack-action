@@ -1,0 +1,107 @@
+name: 'SBOMPack License & CVE Check'
+description: 'Zero-upload PR dependency diff, OSV/CISA KEV vulnerability check, and GPL/AGPL copyleft summary with OpenVEX dev-mute.'
+author: 'SBOMPack'
+branding:
+  icon: 'shield'
+  color: 'green'
+inputs:
+  files:
+    description: 'Comma or newline separated lockfile paths or globs. Auto-discovers supported lockfiles when omitted.'
+    required: false
+    default: ''
+  working-directory:
+    description: 'Root directory to scan for lockfiles.'
+    required: false
+    default: '.'
+  exclude:
+    description: 'Comma or newline separated glob patterns to exclude from lockfile discovery.'
+    required: false
+    default: '**/node_modules/**,**/.git/**,**/vendor/**,**/dist/**,**/build/**,**/.venv/**'
+  ignore-packages:
+    description: 'Comma or newline separated private package names or globs to exclude from public OSV/deps.dev lookups (e.g. @acme/*).'
+    required: false
+    default: ''
+  auto-mute-dev-dependencies:
+    description: 'Apply OpenVEX not_affected suppression to dev/test-only dependency CVEs.'
+    required: false
+    default: 'true'
+  fail-on:
+    description: 'Exit non-zero threshold: none, kev, critical, high, copyleft, high-or-copyleft.'
+    required: false
+    default: 'none'
+  fail-on-scope:
+    description: 'Scope for fail-on evaluation: all or introduced (PR-added/upgraded findings only).'
+    required: false
+    default: 'all'
+  comment-pr:
+    description: 'Upsert a sticky summary comment on pull requests (gracefully degrades to Step Summary on HTTP 403).'
+    required: false
+    default: 'true'
+  lang:
+    description: 'Language for PR comments and job summaries: en or ja.'
+    required: false
+    default: 'en'
+  badge-json-path:
+    description: 'Optional output path for Shields.io Endpoint JSON badge (e.g. .sbompack/badge.json).'
+    required: false
+    default: ''
+  report-json-path:
+    description: 'Optional output path for full structured JSON scan and diff report.'
+    required: false
+    default: ''
+  github-token:
+    description: 'GitHub token used to read base lockfiles on shallow clones and upsert sticky PR comments.'
+    required: false
+    default: ${{ github.token }}
+  api-token:
+    description: 'Optional SBOMPack Continuous CI token (sbmp_ci_*) to trigger 5-in-1 audit pack builds on api.sbompack.com.'
+    required: false
+    default: ''
+  api-url:
+    description: 'SBOMPack API base URL (used only when api-token is provided).'
+    required: false
+    default: 'https://api.sbompack.com'
+  build-pack:
+    description: 'When api-token is provided, automatically create a 5-in-1 audit pack via POST /v1/packs.'
+    required: false
+    default: 'false'
+  company-name:
+    description: 'Optional company header for Continuous 5-in-1 PDF audit packs.'
+    required: false
+    default: ''
+  project-title:
+    description: 'Optional project or release title for Continuous 5-in-1 PDF audit packs.'
+    required: false
+    default: ''
+outputs:
+  risk-level:
+    description: 'Overall compliance risk verdict: green, amber, or red.'
+  copyleft-risk-level:
+    description: 'License copyleft risk verdict: green, amber, or red.'
+  total-packages:
+    description: 'Total resolved dependency count across scanned lockfiles.'
+  added-packages:
+    description: 'Number of added packages in this PR (0 outside PR events).'
+  removed-packages:
+    description: 'Number of removed packages in this PR (0 outside PR events).'
+  upgraded-packages:
+    description: 'Number of upgraded or changed packages in this PR (0 outside PR events).'
+  active-cve-count:
+    description: 'Active (non-muted) vulnerability count.'
+  high-cve-count:
+    description: 'Active HIGH and CRITICAL vulnerability count.'
+  kev-count:
+    description: 'Active CISA Known Exploited Vulnerability (KEV) count.'
+  strong-copyleft-count:
+    description: 'Number of packages under Strong Copyleft (GPL/AGPL/SSPL) licenses.'
+  weak-copyleft-count:
+    description: 'Number of packages under Weak Copyleft (LGPL/MPL/EPL) licenses.'
+  muted-dev-cve-count:
+    description: 'Number of dev/test CVEs auto-muted via OpenVEX not_affected rules.'
+  pack-url:
+    description: 'SBOMPack 5-in-1 delivery URL when api-token and build-pack are enabled.'
+  report-json-path:
+    description: 'Written JSON report file path when report-json-path input is configured.'
+runs:
+  using: 'node24'
+  main: 'dist/index.js'

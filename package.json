@@ -1,0 +1,31 @@
+{
+  "name": "sbompack-action",
+  "version": "1.0.0",
+  "description": "Zero-upload GitHub Action for PR dependency diffs, OSV/CISA KEV CVE scanning, GPL/AGPL copyleft detection, and OpenVEX dev-mute.",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node24 --format=cjs --minify --outfile=dist/index.js",
+    "refresh-kev": "node scripts/refresh-kev.mjs",
+    "verify": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@actions/core": "^3.0.1",
+    "@actions/github": "^9.1.1",
+    "fast-xml-parser": "^5.12.2",
+    "picomatch": "^4.0.7",
+    "smol-toml": "^1.9.1",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,20 @@
+lockfileVersion: '6.0'
+
+dependencies:
+  zod:
+    specifier: ^3.23.0
+    version: 3.23.8
+
+devDependencies:
+  vitest:
+    specifier: ^2.1.0
+    version: 2.1.8(typescript@5.4.5)
+
+packages:
+  /@babel/core@7.24.5:
+    resolution: {integrity: sha512-abc}
+  /vitest@2.1.8(typescript@5.4.5):
+    resolution: {integrity: sha512-def}
+    dev: true
+  /zod@3.23.8:
+    resolution: {integrity: sha512-ghi}
