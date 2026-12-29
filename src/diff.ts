@@ -219,16 +219,25 @@ export function computeDiffSummary(options: {
     if (!headVulns.has(key)) fixedVulnerabilities.push(vuln);
   }
 
+  const sevRank: Record<DiffVulnChange['severity'], number> = {
+    CRITICAL: 0,
+    HIGH: 1,
+    MEDIUM: 2,
+    LOW: 3,
+    UNKNOWN: 4,
+  };
+  const sortVulns = (a: DiffVulnChange, b: DiffVulnChange): number =>
+    Number(b.isKev) - Number(a.isKev) ||
+    sevRank[a.severity] - sevRank[b.severity] ||
+    a.packageName.toLowerCase().localeCompare(b.packageName.toLowerCase()) ||
+    a.advisoryId.localeCompare(b.advisoryId);
+
   added.sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
   removed.sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
   upgraded.sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
   introducedStrongCopyleft.sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
-  introducedVulnerabilities.sort(
-    (a, b) => a.packageName.toLowerCase().localeCompare(b.packageName.toLowerCase()) || a.advisoryId.localeCompare(b.advisoryId)
-  );
-  fixedVulnerabilities.sort(
-    (a, b) => a.packageName.toLowerCase().localeCompare(b.packageName.toLowerCase()) || a.advisoryId.localeCompare(b.advisoryId)
-  );
+  introducedVulnerabilities.sort(sortVulns);
+  fixedVulnerabilities.sort(sortVulns);
   licenseChanges.sort((a, b) => a.packageName.toLowerCase().localeCompare(b.packageName.toLowerCase()));
 
   return {

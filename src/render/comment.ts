@@ -89,7 +89,15 @@ function sortRiskRows(rows: FindingRow[]): FindingRow[] {
 
 function formatTopFindingCell(row: FindingRow): string {
   const parts: string[] = [];
-  const activeVulns = row.vulnerabilities.filter((v) => !v.isMuted);
+  const sevRank: Record<string, number> = { CRITICAL: 0, HIGH: 1, MEDIUM: 2, LOW: 3, UNKNOWN: 4 };
+  const activeVulns = row.vulnerabilities
+    .filter((v) => !v.isMuted)
+    .sort(
+      (a, b) =>
+        Number(b.isKev) - Number(a.isKev) ||
+        (sevRank[a.severity] ?? 9) - (sevRank[b.severity] ?? 9) ||
+        a.advisoryId.localeCompare(b.advisoryId)
+    );
   if (activeVulns.length > 0) {
     const top = activeVulns.slice(0, 2).map((v) => {
       const id = v.cveId ?? v.advisoryId;
